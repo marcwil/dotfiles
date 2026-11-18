@@ -37,6 +37,10 @@
 ;; `load-theme' function. This is the default:
 (setq doom-theme 'doom-one-light)
 
+;; Background-only transparency (pgtk): text stays opaque. 0-100.
+;; Hyprland's own opacity is disabled for Emacs in hypr/config/windowrules.lua.
+(add-to-list 'default-frame-alist '(alpha-background . 85))
+
 ;; This determines the style of line numbers in effect. If set to `nil', line
 ;; numbers are disabled. For relative line numbers, set this to `relative'.
 (setq display-line-numbers-type t)

@@ -1,0 +1,8 @@
+# Recolor mode (Ctrl+R): dark text on off-white, matching doom-one-light in Emacs.
+# The recolor mode default is light text on dark.
+set recolor-lightcolor "rgba(250,250,250,0.85)"   # page background (#fafafa, alpha 0-1)
+set recolor-darkcolor  "#383a42"   # text
+
+# Area around the pages: light and semi-transparent (last value = alpha, 0-1).
+# Note: Hyprland does not blur behind Zathura (GTK4), so the wallpaper shows through sharp.
+set default-bg "rgba(229,229,229,0.7)"
