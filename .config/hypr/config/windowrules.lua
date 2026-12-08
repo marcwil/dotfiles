@@ -123,7 +123,7 @@ hl.window_rule({
 -- User added
 --
 hl.window_rule({
-    match = { class = "^(KeePassXC)$" },
+    match = { class = "^(org.keepassxc.KeePassXC)$" },
     float = true,
     workspace = "special",
 --    pin = true
