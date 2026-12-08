@@ -32,3 +32,10 @@ prefs.styles = { "basic", "kit-colors", "nicecolors" }
 -- prefs.external_editor = "emacsclient -c %s"
 -- prefs.external_editor = "emacs %s -f TeX-mode"
 prefs.external_editor = "emacsclient -c -a '' -e '(progn (find-file \"%s\") (LaTeX-mode))'"
+
+-- Mouse back/forward: previous/next view; with Shift: previous/next page
+-- (button8 = back, button9 = forward; replaces Ipe's default button8 = "shredder")
+mouse.button8       = function(model) model:action("previous_view") end
+mouse.button9       = function(model) model:action("next_view") end
+mouse.button8_shift = function(model) model:action("previous_page") end
+mouse.button9_shift = function(model) model:action("next_page") end

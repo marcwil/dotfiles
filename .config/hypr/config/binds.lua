@@ -93,19 +93,6 @@ end
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag())
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize())
 
--- Mouse back/forward = Page Up/Down, but only in Ipe.
--- non_consuming: the click still reaches the app, so browsers keep back/forward.
-local function ipe_page(key)
-    return function()
-        local w = hl.get_active_window()
-        if w and w.class == "ipe" then
-            hl.dispatch(hl.dsp.send_shortcut({ mods = "", key = key }))
-        end
-    end
-end
-hl.bind("mouse:275", ipe_page("Prior"), { non_consuming = true })  -- back    -> Page Up
-hl.bind("mouse:276", ipe_page("Next"),  { non_consuming = true })  -- forward -> Page Down
-
 -- Zoom
 local function zoomfunction(value)
     local zoomvalue = hl.get_config("cursor:zoom_factor")
