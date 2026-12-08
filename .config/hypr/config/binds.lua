@@ -93,6 +93,19 @@ end
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag())
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize())
 
+-- Mouse back/forward = Page Up/Down, but only in Ipe.
+-- non_consuming: the click still reaches the app, so browsers keep back/forward.
+local function ipe_page(key)
+    return function()
+        local w = hl.get_active_window()
+        if w and w.class == "ipe" then
+            hl.dispatch(hl.dsp.send_shortcut({ mods = "", key = key }))
+        end
+    end
+end
+hl.bind("mouse:275", ipe_page("Prior"), { non_consuming = true })  -- back    -> Page Up
+hl.bind("mouse:276", ipe_page("Next"),  { non_consuming = true })  -- forward -> Page Down
+
 -- Zoom
 local function zoomfunction(value)
     local zoomvalue = hl.get_config("cursor:zoom_factor")
@@ -379,7 +392,7 @@ modal.oneshot("apps", {
         { "SHIFT + D", "files",       launchPrefix .. FILE_MANAGER },
         { "F",         "Firefox",     launchPrefix .. BROWSER },
         { "G",         "editor",      launchPrefix .. EDITOR },
-        { "C",         "calculator",  launchPrefix .. CALCULATOR },
+        { "SHIFT + C",         "calculator",  launchPrefix .. CALCULATOR },
         { "K",         "keepassxc",   launchPrefix .. PASSWORDS },
         { "D",         "discord",     launchPrefix .. CHAT },
         { "M",         "thunderbird", launchPrefix .. MAIL },
@@ -387,7 +400,9 @@ modal.oneshot("apps", {
         { "T",         "telegram",    launchPrefix .. TELEGRAM },
         { "L",         "slack",       launchPrefix .. SLACK },
         { "SHIFT + S", "steam",       launchPrefix .. STEAM },
-        { "B",         "btop",        launchPrefix .. TERMINAL .. " -e btop" },
+        { "B",         "Obsidian",    launchPrefix .. "obsidian" },
+        { "C",         "Claude",      launchPrefix .. "claude-desktop" },
+        { "Z",         "Zulip",      launchPrefix .. "org.zulip.Zulip" },
     },
 })
 
