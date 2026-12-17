@@ -409,6 +409,7 @@ modal.oneshot("noctalia", {
         { "SHIFT + W", "wallpaper",      noctCall .. "panel-toggle wallpaper" },
         { "E",         "emoji",          noctCall .. "panel-toggle launcher /emo" },
         { "P",         "power profile",  modal.enter("power") },
+        { "T",         "world clock",    noctCall .. "panel-toggle noctalia/world_clock:panel" },
         { "X",         "session",        noctCall .. "panel-toggle session" },
     },
 })
