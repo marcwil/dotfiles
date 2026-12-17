@@ -134,6 +134,11 @@ label_content = "time"        # time remaining (to empty when discharging / to f
 color = "secondary"
 format = "{:%H:%M %A %m/%d/%y}"
 
+    # Right-click opens the World Clock plugin panel. Gesture actions are IPC
+    # commands, i.e. the same strings `noctalia msg ...` accepts.
+    [widget.clock.actions]
+    right = "panel-toggle noctalia/world_clock:panel"
+
 [widget.launcher]
 color = "secondary"
 
@@ -175,10 +180,11 @@ capsule_fill = "on_secondary"
 color = "secondary"
 
 [widget.workspaces]
-active_pill_size = 2.5    # active pill length (× thickness)
+active_pill_size = 1.4    # active pill length (× thickness); was 2.5, compacted 2026-12-17
 capsule = true
 capsule_fill = "on_primary"
-inactive_pill_size = 2.0  # inactive pill length (× thickness) — raised to fit a digit
-pill_scale = 2.0          # pill thickness / height — was 0.80, restored so labels aren't cramped
+capsule_padding = 3       # padding between pills and capsule edge (default 6)
+inactive_pill_size = 1.1  # inactive pill length (× thickness); was 2.0 — 1.1 still fits one digit
+pill_scale = 1.0          # pill height; max is 1 (the old 2.0 was clamped to 1 anyway)
 show_labels = true
 label_source = "id"
